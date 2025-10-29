@@ -1,3 +1,4 @@
+<!doctype html>
 <html>
   <head>
     <title>Web AR</title>
@@ -9,7 +10,7 @@
   </head> 
 <body>
   <div id="card">
-    <model-viewer src="Astronaut.glb"
+    <model-viewer id="viewer" src="BCMEOTest.glb"
                   ios-src="Astronaut.usdz"
                   poster="loading_screen.gif"
                   alt="A 3D model"
@@ -17,19 +18,33 @@
                   camera-controls
                   auto-rotate ar>
     </model-viewer>
-    <section class="attribution">
-      <span>
-        <h1>Web AR Viewer</h1>
-        <span>To view the source code, <a href="https://github.com/lightlessdays/WebAR" target="_blank">click here.</a></span>
-      </span>
-      <a class="cc" href="https://github.com/lightlessdays/web-ar/blob/main/LICENSE.md" target="_blank">
-        <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg">
-        <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg">
-      </a>
-    </section>
+
+    <!-- Model selector: slider replaces the previous 5 buttons. Keep on top-left -->
+    <div class="model-slider" id="modelSliderWrap" aria-label="Model selector">
+      <input id="modelSlider" type="range" min="1" max="5" step="1" value="1" aria-valuemin="1" aria-valuemax="5">
+      <div id="sliderValue" aria-hidden="true">1</div>
+    </div>
+
+    <!-- Right-top title -->
+    <div class="app-title" id="appTitle">
+      <div class="title-main">4D Voyager</div>
+      <div class="title-sub">Interactive AR Explorer</div>
+    </div>
+
+    <!-- Model list (JSON) used by controls.js to map slider positions to model files -->
+    <script id="modelList" type="application/json">
+      [
+        { "src": "BCMEOTest.glb", "ios": "Astronaut.usdz" },
+        { "src": "3d Model(COATING).glb", "ios": "model2.usdz" },
+        { "src": "FromTeklaStructures 1 (1)_Colored_20251102.glb", "ios": "model3.usdz" },
+        { "src": "FromTeklaStructures(4).glb", "ios": "model4.usdz" },
+        { "src": "FromTeklaStructures1.glb", "ios": "model5.usdz" }
+      ]
+    </script>
   </div>
   <script type="module"
       src="model-viewer.min.js">
   </script>
+  <script src="controls.js"></script>
 </body>
 </html>
